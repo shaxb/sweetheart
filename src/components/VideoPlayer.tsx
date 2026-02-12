@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { VideoState, VIDEO_CONFIGS } from '../types';
 
-const CROSSFADE_DURATION_MS = 100;
+const CROSSFADE_DURATION_MS = 300;
 
 interface VideoPlayerProps {
   currentState: VideoState;
@@ -164,7 +164,7 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             muted={isIdle}
             playsInline
             preload="auto"
-            className="absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-100"
+            className="absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-300 ease-in-out"
             style={{
               opacity: isIdle ? 1 : 0,
               zIndex: isIdle ? 10 : 0,

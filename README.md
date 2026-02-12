@@ -218,7 +218,7 @@ public/
    setTimeout(() => {
      currentVideo.opacity = 0      // Fade out
      currentVideo.pause()          // Stop playback
-   }, 100)  // 100ms crossfade overlap
+   }, 300)  // 300ms smooth crossfade
    ```
 
 4. **Benefits of This Approach**
@@ -319,7 +319,7 @@ recognition.onresult = (event) => {
 
 ### Core Requirements (Must-Have)
 
-- [x] **Seamless video transitions** (100ms crossfade, zero black screens)
+- [x] **Seamless video transitions** (300ms smooth crossfade, zero black screens)
 - [x] **State machine** (Idle → Greeting → Listening → Response → repeat)
 - [x] **Speech recognition** (Web Speech API with continuous listening)
 - [x] **Keyword detection** (hello, weather, goodbye + easter egg)
@@ -415,7 +415,7 @@ recognition.onresult = (event) => {
 // ... 9 total videos
 ```
 
-**Result**: 100% seamless transitions with 100ms crossfade overlap. Zero black frames.
+**Result**: 100% seamless transitions with 300ms smooth crossfade. Zero black frames.
 
 ---
 
@@ -519,7 +519,7 @@ recognition.onerror = (event) => {
 | Metric | Target | Actual | Notes |
 |--------|--------|--------|-------|
 | **Initial Load Time** | <15s | ~8s (on 50 Mbps) | All 9 videos preloaded |
-| **Video Transition Speed** | <100ms | ~50ms | CSS opacity transition |
+| **Video Transition Speed** | <300ms | ~300ms | CSS opacity transition with ease-in-out |
 | **Speech Recognition Latency** | <500ms | ~300ms | Browser API processing |
 | **Memory Usage** | <200MB | ~120MB | 54MB videos + Chrome overhead |
 | **FPS During Playback** | 60fps | 60fps | Smooth video rendering |
